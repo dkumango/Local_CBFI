@@ -171,10 +171,11 @@ def fig_mechanism():
     m = r("mechanism_v2.csv")
     m["ok"] = m["truth"] == m["pred"]
     m = m[m.level != "DGP"]
+    # no hatching (PeerJ figure accessibility request, 2026-11-28): colors alone separate the methods
     meths = [("CBFI", "CBFI (no partner info)", C["blue"], None),
-             ("kSII (sign)", "k-SII, sign only", C["orange"], "////"),
-             ("kSII (rest-sign)", "k-SII + rest attribution (no partner info)", C["violet"], "xx"),
-             ("kSII (+partner)", "k-SII + partner sign", C["aqua"], "...")]
+             ("kSII (sign)", "k-SII, sign only", C["orange"], None),
+             ("kSII (rest-sign)", "k-SII + rest attribution (no partner info)", C["violet"], None),
+             ("kSII (+partner)", "k-SII + partner sign", C["aqua"], None)]
     types = ["amplified", "gated", "redundant", "reversed", "standalone"]
     acc = m.groupby(["truth", "method"]).ok.mean().unstack()
     fig, ax = plt.subplots(figsize=(6.6, 2.9))
@@ -373,7 +374,7 @@ def fig_cases():
         g = g.sort_values("aImp").tail(8)
         y = np.arange(len(g))
         ax.barh(y + 0.2, g.aG1, 0.38, color=C["blue"], label="|standalone G1|", edgecolor="white", linewidth=0.6)
-        ax.barh(y - 0.2, g.aG4, 0.38, color=C["orange"], label="|interaction G4|", edgecolor="white", linewidth=0.6, hatch="////")
+        ax.barh(y - 0.2, g.aG4, 0.38, color=C["orange"], label="|interaction G4|", edgecolor="white", linewidth=0.6)
         ax.set_yticks(y); ax.set_yticklabels(g.index); ax.set_xlabel(f"mean over 50 instances ({unit})")
         ax.set_title(f"({'a' if ds == 'insurance' else 'b'}) {ds.capitalize()} (RF)"); ax.grid(axis="y", visible=False)
     axes[0].legend(loc="lower right", fontsize=7)
