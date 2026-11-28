@@ -166,13 +166,15 @@ Cost: about `3·n·p` model evaluations to explain all `p` features of one insta
 
 ## Reproducing the paper (`revision_exp/`)
 
+Figure and table numbers refer to the revised manuscript; numbers starting with S are in the Supplemental Information.
+
 | script | manuscript |
 |---|---|
-| `exp_synthetic.py` | RQ1: recovery of known interactions vs k-SII, TreeSHAP-IQ, H-statistic (Fig. 2–3, Tables 2–3) |
-| `exp_mechanism.py`, `exp_taxonomy.py` | RQ2: mechanism identification and label robustness (Fig. 4–5, Tables 4–5) |
-| `exp_richness.py`, `analyze_richness.py` | Partner-free Shapley baselines for the taxonomy (Fig. 4, Table 4) and information beyond the attribution score (Fig. 11, Table 13) |
-| `exp_stability.py`, `exp_scalability.py` | RQ3/RQ4: Monte Carlo variability, scalability, sampling sensitivity (Fig. 6, Tables 6, 8, 9) |
-| `exp_cases.py`, `exp_multidomain.py` | RQ5: case studies and multi-domain results (Fig. 7–10, Tables 7, 10–12) |
+| `exp_synthetic.py` | Recovery of known interactions (Q1) vs k-SII, TreeSHAP-IQ, H-statistic (Figs. 2 and S1, Tables 2 and S1) |
+| `exp_mechanism.py`, `exp_taxonomy.py` | Mechanism identification and label robustness (Q2) (Figs. 3–4, Tables S2–S3) |
+| `exp_richness.py`, `analyze_richness.py` | Partner-free Shapley baselines for the taxonomy (Fig. 3, Table S2) and information beyond the attribution score (Fig. 9, Table S11) |
+| `exp_stability.py`, `exp_scalability.py` | Monte Carlo variability, scalability, sampling sensitivity (Q3, Q4) (Fig. 5, Tables S4, S6, S7) |
+| `exp_cases.py`, `exp_multidomain.py` | Case studies and multi-domain results (Q5) (Figs. 6–8 and S2, Tables S5, S8–S10) |
 | `exp_redundancy.py` | supplementary check of the redundant / gated / reversed split |
 | `make_figures.py` | regenerates all figures and tables from `results/` |
 
